@@ -16,7 +16,17 @@ declare(strict_types=1);
  * de las contraseñas sean válidos para password_verify() de PHP.
  */
 
-require_once __DIR__ . '/../src/bootstrap.php';
+// Autoloader manual (no usamos bootstrap.php porque abre sesión y acá
+// estamos en CLI; queremos solo las clases).
+spl_autoload_register(static function (string $clase): void {
+    $prefijo = 'App\\';
+    if (!str_starts_with($clase, $prefijo)) return;
+    $relativa = substr($clase, strlen($prefijo));
+    $ruta = __DIR__ . '/../src/' . str_replace('\\', '/', $relativa) . '.php';
+    if (is_file($ruta)) {
+        require_once $ruta;
+    }
+});
 
 use App\Config\Database;
 use App\Models\Usuario;
