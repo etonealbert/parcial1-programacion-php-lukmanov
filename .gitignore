@@ -1,0 +1,26 @@
+# Database and Sensitive Configuration
+# Don't push your actual DB password to GitHub!
+config.php
+.env
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS generated files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs and temporary files
+*.log
+error_log
+temp/
+tmp/
+
+# PHP dependencies (if you use Composer later)
+vendor/
