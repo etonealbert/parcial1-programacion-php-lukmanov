@@ -39,10 +39,26 @@ INSERT INTO vehiculos (marca, modelo, anio, precio, imagen, descripcion, estado)
      'Hypercar insignia de la marca, chasis de fibra de carbono y aerodinámica activa.',
      'DISPONIBLE'),
 
-    ('Albert',   'Sovereign',      2024,  98500.00, 'car-placeholder.png',
+    ('Albert',   'Sovereign',      2024,  98500.00, 'albert-sovereign-2024.png',
      'Sedán ejecutivo con acabado premium y tecnología de última generación.',
      'VENDIDO'),
 
-    ('Albert',   'Velocity GT',    2025, 132000.00, 'car-placeholder.png',
+    ('Albert',   'Velocity GT',    2025, 132000.00, 'albert-velocity-2025.png',
      'Gran turismo con motor híbrido de alto rendimiento y 650 caballos combinados.',
-     'DISPONIBLE');
+     'DISPONIBLE'),
+
+    ('Albert',   'Heritage',       1955, 275000.00, 'albert-heritage-1955.png',
+     'Clásico restaurado de colección, motor V12 original con acabados artesanales.',
+     'RESERVADO'),
+
+    ('Maria',    'Dune Rally',     2025, 112000.00, 'maria-dune-rally.png',
+     'Vehículo todoterreno de competición con suspensión reforzada y protección inferior.',
+     'DISPONIBLE'),
+
+    ('Maria',    'Pathfinder 4x4', 2024,  89500.00, 'maria-pathfinder-4x4.png',
+     'SUV aventurera con tracción integral permanente y capacidad para terrenos extremos.',
+     'DISPONIBLE'),
+
+    ('Maria',    'Summit Truck',   2025, 156000.00, 'maria-summit-truck.png',
+     'Camioneta premium de alta resistencia con cabina de lujo y capacidad de carga superior.',
+     'RESERVADO');
