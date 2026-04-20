@@ -91,6 +91,14 @@ final class SessionService
             header('Location: login.php');
             exit;
         }
+        // Si el usuario fue bloqueado desde otra sesión, forzar cierre.
+        if ($usuario->estaBloqueado()) {
+            self::logout();
+            self::start();
+            self::flash('error', 'Tu cuenta ha sido bloqueada por un administrador.');
+            header('Location: login.php');
+            exit;
+        }
         return $usuario;
     }
 

@@ -15,8 +15,9 @@ if (SessionService::isLoggedIn()) {
     redirect('dashboard.php');
 }
 
-$errores = [];
-$email   = '';
+$errores    = [];
+$email      = '';
+$bloqueado  = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim((string) ($_POST['email']    ?? ''));
@@ -26,13 +27,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'Ingresá tu email y contraseña.';
     } else {
         $auth = new AuthService();
-        $usuario = $auth->autenticar($email, $password);
+        $resultado = $auth->autenticar($email, $password);
 
-        if ($usuario === null) {
+        if ($resultado === 'bloqueado') {
+            $bloqueado = true;
+        } elseif ($resultado === null) {
             $errores[] = 'Las credenciales son incorrectas.';
         } else {
-            SessionService::login($usuario);
-            SessionService::flash('ok', 'Bienvenido/a, ' . $usuario->getNombre() . '.');
+            SessionService::login($resultado);
+            SessionService::flash('ok', 'Bienvenido/a, ' . $resultado->getNombre() . '.');
             redirect('dashboard.php');
         }
     }
@@ -60,6 +63,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <h2 class="login-card__title">Iniciar sesión</h2>
             <p class="login-card__subtitle">Accedé al panel de administración</p>
+
+            <?php if ($bloqueado): ?>
+                <div class="flash flash--blocked">
+                    <div class="flash__icon">🔒</div>
+                    <div>
+                        <strong>Cuenta bloqueada</strong>
+                        <p>Tu cuenta ha sido desactivada por un administrador. Contactá al responsable del sistema para más información.</p>
+                    </div>
+                </div>
+            <?php endif; ?>
 
             <?php if (!empty($errores)): ?>
                 <div class="flash flash--error">

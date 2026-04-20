@@ -16,9 +16,10 @@ class Administrador extends Usuario
         string $nombre,
         string $email,
         string $passwordHash,
+        bool $activo = true,
         ?string $creadoEn = null
     ) {
-        parent::__construct($id, $nombre, $email, $passwordHash, self::ROL_ADMIN, $creadoEn);
+        parent::__construct($id, $nombre, $email, $passwordHash, self::ROL_ADMIN, $activo, $creadoEn);
     }
 
     /** Permisos concretos del administrador. */

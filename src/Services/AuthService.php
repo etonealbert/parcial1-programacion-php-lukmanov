@@ -24,8 +24,11 @@ final class AuthService
     /**
      * Intenta autenticar al usuario.
      * Devuelve el objeto Usuario si tiene éxito, o null si no.
+     * Devuelve la cadena 'bloqueado' si el usuario está bloqueado.
+     *
+     * @return Usuario|string|null
      */
-    public function autenticar(string $email, string $password): ?Usuario
+    public function autenticar(string $email, string $password): Usuario|string|null
     {
         $email = trim(mb_strtolower($email));
         if ($email === '' || $password === '') {
@@ -39,6 +42,11 @@ final class AuthService
 
         if (!$usuario->verificarPassword($password)) {
             return null;
+        }
+
+        // Si el usuario está bloqueado, no permitir el acceso.
+        if ($usuario->estaBloqueado()) {
+            return 'bloqueado';
         }
 
         return $usuario;

@@ -17,9 +17,10 @@ class Empleado extends Usuario
         string $nombre,
         string $email,
         string $passwordHash,
+        bool $activo = true,
         ?string $creadoEn = null
     ) {
-        parent::__construct($id, $nombre, $email, $passwordHash, self::ROL_EMPLEADO, $creadoEn);
+        parent::__construct($id, $nombre, $email, $passwordHash, self::ROL_EMPLEADO, $activo, $creadoEn);
     }
 
     /** Permisos concretos del empleado. */

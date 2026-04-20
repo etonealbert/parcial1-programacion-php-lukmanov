@@ -34,6 +34,7 @@ abstract class Usuario implements Autenticable
     private string $email;
     protected string $passwordHash;
     protected string $rol;
+    private bool    $activo;
     private ?string $creadoEn;
 
     public function __construct(
@@ -42,6 +43,7 @@ abstract class Usuario implements Autenticable
         string $email,
         string $passwordHash,
         string $rol,
+        bool $activo = true,
         ?string $creadoEn = null
     ) {
         $this->id           = $id;
@@ -49,6 +51,7 @@ abstract class Usuario implements Autenticable
         $this->email        = $email;
         $this->passwordHash = $passwordHash;
         $this->rol          = $rol;
+        $this->activo       = $activo;
         $this->creadoEn     = $creadoEn;
     }
 
@@ -58,6 +61,7 @@ abstract class Usuario implements Autenticable
     public function getEmail(): string      { return $this->email; }
     public function getPasswordHash(): string { return $this->passwordHash; }
     public function getRol(): string        { return $this->rol; }
+    public function getActivo(): bool       { return $this->activo; }
     public function getCreadoEn(): ?string  { return $this->creadoEn; }
 
     // ---------- Setters ----------
@@ -66,6 +70,7 @@ abstract class Usuario implements Autenticable
     public function setEmail(string $email): void   { $this->email = $email; }
     public function setPasswordHash(string $hash): void { $this->passwordHash = $hash; }
     public function setRol(string $rol): void     { $this->rol = $rol; }
+    public function setActivo(bool $activo): void  { $this->activo = $activo; }
 
     /**
      * Implementación de Autenticable::verificarPassword().
@@ -80,6 +85,18 @@ abstract class Usuario implements Autenticable
     public function esAdministrador(): bool
     {
         return $this->rol === self::ROL_ADMIN;
+    }
+
+    /** ¿Está activo el usuario? */
+    public function estaActivo(): bool
+    {
+        return $this->activo;
+    }
+
+    /** ¿Está bloqueado el usuario? */
+    public function estaBloqueado(): bool
+    {
+        return !$this->activo;
     }
 
     /** Devuelve una etiqueta legible del rol para mostrar en pantalla. */

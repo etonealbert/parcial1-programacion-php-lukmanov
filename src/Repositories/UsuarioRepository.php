@@ -43,7 +43,7 @@ final class UsuarioRepository
     public function buscarPorEmail(string $email): ?Usuario
     {
         $stmt = $this->db->prepare(
-            'SELECT id, nombre, email, password_hash, rol, creado_en
+            'SELECT id, nombre, email, password_hash, rol, activo, creado_en
              FROM usuarios WHERE email = :email LIMIT 1'
         );
         $stmt->execute([':email' => $email]);
@@ -56,7 +56,7 @@ final class UsuarioRepository
     public function buscarPorId(int $id): ?Usuario
     {
         $stmt = $this->db->prepare(
-            'SELECT id, nombre, email, password_hash, rol, creado_en
+            'SELECT id, nombre, email, password_hash, rol, activo, creado_en
              FROM usuarios WHERE id = :id LIMIT 1'
         );
         $stmt->execute([':id' => $id]);
@@ -72,7 +72,7 @@ final class UsuarioRepository
     public function listarTodos(): array
     {
         $stmt = $this->db->query(
-            'SELECT id, nombre, email, password_hash, rol, creado_en
+            'SELECT id, nombre, email, password_hash, rol, activo, creado_en
              FROM usuarios ORDER BY creado_en DESC'
         );
         $usuarios = [];
@@ -118,6 +118,18 @@ final class UsuarioRepository
     }
 
     /**
+     * Cambia el estado activo/bloqueado de un usuario.
+     * Devuelve true si se actualizó correctamente.
+     */
+    public function toggleActivo(int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            'UPDATE usuarios SET activo = NOT activo WHERE id = :id'
+        );
+        return $stmt->execute([':id' => $id]);
+    }
+
+    /**
      * Convierte una fila de la base en el objeto Usuario correcto
      * (Administrador o Empleado) usando polimorfismo.
      */
@@ -127,11 +139,12 @@ final class UsuarioRepository
         $nombre   = (string) $fila['nombre'];
         $email    = (string) $fila['email'];
         $hash     = (string) $fila['password_hash'];
+        $activo   = (bool) ($fila['activo'] ?? true);
         $creado   = $fila['creado_en'] ?? null;
         $rol      = (string) $fila['rol'];
 
         return $rol === Usuario::ROL_ADMIN
-            ? new Administrador($id, $nombre, $email, $hash, $creado)
-            : new Empleado($id, $nombre, $email, $hash, $creado);
+            ? new Administrador($id, $nombre, $email, $hash, $activo, $creado)
+            : new Empleado($id, $nombre, $email, $hash, $activo, $creado);
     }
 }

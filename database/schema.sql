@@ -23,6 +23,7 @@ CREATE TABLE usuarios (
     email          VARCHAR(120) NOT NULL UNIQUE,
     password_hash  VARCHAR(255) NOT NULL,
     rol            ENUM('ADMINISTRADOR', 'EMPLEADO') NOT NULL,
+    activo         BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
